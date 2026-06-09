@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalWords</title>
+    <link rel="stylesheet" href="/static/game.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1 id="title">SignalWords</h1>
+            <div id="accessibility-controls" role="toolbar" aria-label="Accessibility controls">
+                <button id="high-contrast-toggle" aria-pressed="false" aria-label="Toggle high contrast mode">High Contrast</button>
+                <div id="font-size-controls" role="group" aria-label="Font size">
+                    <button id="font-small" aria-label="Small font">A</button>
+                    <button id="font-medium" aria-label="Medium font" class="active">A</button>
+                    <button id="font-large" aria-label="Large font">A</button>
+                </div>
+            </div>
+        </header>
+        <main>
+            <div id="game-info">
+                <span id="score-display" aria-live="polite">Score: 0</span>
+                <span id="lives-display" aria-live="polite">Lives: 3</span>
+            </div>
+            <div id="game-area" role="main" aria-label="Game area">
+                <div id="clue-container" aria-live="assertive">
+                    <p id="clue-label">Clue:</p>
+                    <p id="clue-text">Press Start to play</p>
+                </div>
+                <div id="input-area">
+                    <label for="guess-input" class="sr-only">Type your guess</label>
+                    <input type="text" id="guess-input" placeholder="Type your guess..." autocomplete="off" aria-label="Guess input" disabled>
+                    <button id="submit-guess" disabled>Submit</button>
+                </div>
+                <div id="feedback" aria-live="assertive"></div>
+            </div>
+            <button id="start-button">Start Game</button>
+        </main>
+        <div id="game-over-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+            <div class="modal-content">
+                <h2 id="game-over-title">Game Over</h2>
+                <p id="final-score">Score: 0</p>
+                <label for="player-name">Enter your name:</label>
+                <input type="text" id="player-name" maxlength="20" placeholder="Name" autocomplete="off">
+                <button id="save-score">Save Score</button>
+                <button id="restart-button">Play Again</button>
+                <div id="leaderboard">
+                    <h3>Top Scores</h3>
+                    <ol id="score-list"></ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/game.js"></script>
+</body>
+</html>
